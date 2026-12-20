@@ -1,0 +1,4 @@
+# local QA
+qa/
+.DS_Store
+Thumbs.db
