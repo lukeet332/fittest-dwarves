@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const LUKE_EMAIL = "hello@kerbside.energy";
+  const CHRIS_EMAIL = "hello@kerbside.energy";
   const SITE_URL = "https://lukeet332.github.io/fittest-dwarves/";
   const STORAGE_KEY = "short-list-dossier-v1";
 
@@ -160,7 +160,7 @@
     const noun = countLabel(entries.length);
     const subject = `The Short List — ${entries.length} ${noun}, all the numbers`;
     const body = [
-      "Hi Luke,",
+      "Hi Chris,",
       "",
       `Here's the short list: ${entries.length} ${noun} with dwarfism and the numbers that make them worth a look.`,
       "",
@@ -170,7 +170,7 @@
       `Full window, with sources: ${SITE_URL}`
     ].join("\n");
 
-    const mailto = `mailto:${LUKE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
+    const mailto = `mailto:${CHRIS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
     return { subject, body, mailto };
   }
 

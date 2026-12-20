@@ -1,6 +1,6 @@
 # The Short List
 
-A responsive, static scouting report for Luke: seven elite athletes with dwarfism, reduced to their public sporting numbers.
+A responsive, static scouting report for Chris the dwarf whisperer: seven elite athletes with dwarfism, reduced to their public sporting numbers.
 
 **Live:** <https://lukeet332.github.io/fittest-dwarves/>
 
@@ -8,7 +8,7 @@ A responsive, static scouting report for Luke: seven elite athletes with dwarfis
 
 - Search and filter the seven athletes by name, country, number, or discipline.
 - Select any subset into a dossier (saved in `localStorage`).
-- Open a pre-filled email to Luke at `hello@kerbside.energy` with the dossier inside.
+- Open a pre-filled email to Chris the dwarf whisperer at `hello@kerbside.energy` with the dossier inside.
 - Copy the dossier as a fallback.
 - Works as plain HTML, CSS, and JavaScript with no build step, no analytics, and no tracking.
 
