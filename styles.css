@@ -697,7 +697,7 @@ button {
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker 48s linear infinite;
+  animation: ticker 95s linear infinite;
 }
 
 .ticker:hover .ticker-track {
@@ -2261,5 +2261,167 @@ html.modal-open body {
   .fantasy-figure__frame:hover,
   .fantasy-figure__frame:focus-visible {
     transform: none;
+  }
+}
+
+/* The nemesis */
+.nemesis-section {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(620px 360px at 18% 50%, rgba(255, 209, 102, 0.12), transparent 70%),
+    linear-gradient(180deg, #0d0706 0%, #0b0505 100%);
+}
+
+.nemesis-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.62fr) minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 76px);
+  align-items: center;
+}
+
+.nemesis-plaque {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(270px, 30vw, 380px);
+  padding: 46px 22px 28px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 209, 102, 0.28);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(255, 209, 102, 0.18), transparent 56%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 11px),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45), inset 0 0 50px rgba(255, 209, 102, 0.035);
+}
+
+.nemesis-plaque::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px dashed rgba(255, 209, 102, 0.22);
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.nemesis-tag {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.nemesis-monogram {
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: clamp(8rem, 17vw, 14rem);
+  font-weight: 400;
+  line-height: 0.78;
+  text-shadow: 0 0 52px rgba(255, 209, 102, 0.24);
+}
+
+.nemesis-price {
+  position: absolute;
+  right: 18px;
+  bottom: 20px;
+  display: block;
+  padding: 8px 11px;
+  border: 1px dashed rgba(255, 209, 102, 0.55);
+  border-radius: 8px;
+  background: rgba(13, 8, 5, 0.9);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+.nemesis-copy .section-kicker {
+  color: var(--gold);
+}
+
+.nemesis-copy .section-kicker .num {
+  color: var(--gold);
+  opacity: 0.92;
+}
+
+.nemesis-copy h2 {
+  margin: 12px 0 22px;
+  font-family: var(--display);
+  font-size: clamp(4.4rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.nemesis-copy h2 span {
+  display: block;
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: clamp(1.05rem, 2.1vw, 1.8rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.nemesis-copy > p:not(.section-kicker):not(.nemesis-note) {
+  max-width: 44rem;
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+.nemesis-copy > .nemesis-note {
+  margin: 12px 0 0;
+  color: var(--muted-2);
+  font-family: var(--mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.07em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.nemesis-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nemesis-tags li {
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 209, 102, 0.25);
+  border-radius: 999px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1180px) {
+  .site-nav {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 860px) {
+  .nemesis-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .nemesis-plaque {
+    min-height: 230px;
   }
 }

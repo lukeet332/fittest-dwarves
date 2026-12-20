@@ -3,37 +3,23 @@
 
   const CHRIS_EMAIL = "hello@kerbside.energy";
   const SITE_URL = "https://lukeet332.github.io/fittest-dwarves/";
-  const STORAGE_KEY = "short-list-dossier-v1";
+  const STORAGE_KEY = "short-list-dossier-v2";
 
-  const athleteLines = {
-    mikey: {
-      name: "Mikey Witous",
-      line: "USA — Adaptive CrossFit · 132 cm · 216 kg reported squat · 2022 WheelWOD champion"
-    },
-    pratik: {
-      name: "Pratik Mohite",
-      line: "India — Bodybuilding · 102 cm · 84 push-ups in 60 seconds · two Guinness World Records titles"
-    },
-    rich: {
-      name: "Rich Willis",
-      line: "UK — Powerlifting · 112 cm · 97.5 kg bench press · 2017 WPC world champion"
-    },
-    joby: {
-      name: "Joby Mathew",
-      line: "India — Arm wrestling · 104 cm · 24 world medals by 2017 · 5 golds at the 2013 World Dwarf Games"
-    },
-    ellie: {
-      name: "Ellie Simmonds",
-      line: "UK — Para swimming · 123 cm · 5 Paralympic golds, 1 silver, 2 bronze"
-    },
-    zach: {
-      name: "Zach Shattuck",
-      line: "USA — Para swimming · 137 cm · 7 medals at the 2013 World Dwarf Games · Paris 2024 relay silver"
-    },
-    juli: {
-      name: "Juli Windsor",
-      line: "USA — Marathon running · 114 cm · 3:42:00 marathon (2026) · provisional U.S. T40 record"
-    }
+  const dwarfLines = {
+    "gregzilla": { name: "Gregzilla", rank: 1, line: "The Gregs — side-eye · 9.9/10 · Sexiest overall" },
+    "christopher": { name: "Christopher", rank: 2, line: "The Chrises — laugh · 9.7/10 · Runner-up heartthrob" },
+    "g-reg": { name: "G-Reg", rank: 3, line: "The Gregs — wink · 9.5/10 · Certified heartthrob" },
+    "chrissy": { name: "Chrissy", rank: 4, line: "The Chrises — wink · 9.3/10 · Trouble, probably" },
+    "gregorio": { name: "Gregorio", rank: 5, line: "The Gregs — pout · 9.1/10 · He knows" },
+    "topher": { name: "Topher", rank: 6, line: "The Chrises — surprise · 8.9/10 · Sweet chaos" },
+    "gregg": { name: "Gregg", rank: 7, line: "The Gregs — laugh · 8.7/10 · Warm and funny" },
+    "christobel": { name: "Christobel", rank: 8, line: "The Chrises — pout · 8.5/10 · Elegant menace" },
+    "greg": { name: "Greg", rank: 9, line: "The Gregs — smile · 8.3/10 · Old reliable" },
+    "crispin": { name: "Crispin", rank: 10, line: "The Chrises — eyebrow · 8.1/10 · Brooding" },
+    "greggy": { name: "Greggy", rank: 11, line: "The Gregs — surprise · 7.9/10 · Enthusiastic" },
+    "chris": { name: "Chris", rank: 12, line: "The Chrises — smile · 7.7/10 · Clean classic" },
+    "gregster": { name: "Gregster", rank: 13, line: "The Gregs — eyebrow · 7.5/10 · Trying his best" },
+    "chrispy": { name: "Chrispy", rank: 14, line: "The Chrises — side-eye · 7.3/10 · Least sexy" },
   };
 
   const cards = Array.from(document.querySelectorAll(".athlete-card"));
@@ -53,8 +39,8 @@
   const previewBody = document.getElementById("preview-body");
   const closeButton = document.querySelector("[data-close-dialog]");
 
-  const allIds = cards.map((card) => card.dataset.athleteId);
-  const cardById = new Map(cards.map((card) => [card.dataset.athleteId, card]));
+  const allIds = cards.map((card) => card.dataset.dwarfId);
+  const cardById = new Map(cards.map((card) => [card.dataset.dwarfId, card]));
   const searchIndex = new Map(
     cards.map((card) => {
       const parts = [
@@ -68,7 +54,7 @@
       ]
         .map((selector) => card.querySelector(selector)?.textContent || "")
         .join(" ");
-      return [card.dataset.athleteId, parts.replace(/\s+/g, " ").trim().toLowerCase()];
+      return [card.dataset.dwarfId, parts.replace(/\s+/g, " ").trim().toLowerCase()];
     })
   );
 
@@ -97,7 +83,7 @@
   }
 
   function countLabel(count) {
-    return count === 1 ? "athlete" : "athletes";
+    return count === 1 ? "dwarf" : "dwarfs";
   }
 
   function updateSelectionUI() {
@@ -116,7 +102,7 @@
       if (hasSelection) {
         button.removeAttribute("title");
       } else {
-        button.setAttribute("title", "Select at least one athlete first");
+        button.setAttribute("title", "Select at least one dwarf first");
       }
     });
 
@@ -130,8 +116,8 @@
     let visible = 0;
 
     cards.forEach((card) => {
-      const id = card.dataset.athleteId;
-      const matchesDiscipline = activeFilter === "all" || card.dataset.sport === activeFilter;
+      const id = card.dataset.dwarfId;
+      const matchesDiscipline = activeFilter === "all" || card.dataset.window === activeFilter;
       const matchesQuery = !query || (searchIndex.get(id) || "").includes(query);
       const show = matchesDiscipline && matchesQuery;
 
@@ -145,29 +131,29 @@
 
     if (resultCount) {
       if (!query && activeFilter === "all") {
-        resultCount.textContent = `Showing all ${cards.length} athletes`;
+        resultCount.textContent = `Showing all ${cards.length} dwarfs`;
       } else if (visible === 0) {
-        resultCount.textContent = "No athletes on show";
+        resultCount.textContent = "No dwarfs on show";
       } else {
-        resultCount.textContent = `Showing ${visible} of ${cards.length} athletes`;
+        resultCount.textContent = `Showing ${visible} of ${cards.length} dwarfs`;
       }
     }
   }
 
   function buildDossier() {
     const chosen = allIds.filter((id) => selected.has(id));
-    const entries = chosen.map((id) => athleteLines[id]).filter(Boolean);
+    const entries = chosen.map((id) => dwarfLines[id]).filter(Boolean);
     const noun = countLabel(entries.length);
-    const subject = `The Short List — ${entries.length} ${noun}, all the numbers`;
+    const subject = `The Short List — ${entries.length} ${noun}, sexiest to least sexy`;
     const body = [
       "Hi Chris,",
       "",
-      `Here's the short list: ${entries.length} ${noun} with dwarfism and the numbers that make them worth a look.`,
+      `Here's the short list: ${entries.length} ${noun}, ranked from sexiest to least sexy. Totally fictional, mostly harmless.`,
       "",
-      ...entries.flatMap((entry, index) => [`${index + 1}. ${entry.name}`, `   ${entry.line}`, ""]),
-      "Sporting numbers only — no phone numbers.",
+      ...entries.flatMap((entry) => [`${entry.rank}. ${entry.name}`, `   ${entry.line}`, ""]),
+      "Fantasy characters only — not people with dwarfism. Scores are invented; Omar will still haggle them.",
       "",
-      `Full window, with sources: ${SITE_URL}`
+      `Both windows and the live ranking: ${SITE_URL}`
     ].join("\n");
 
     const mailto = `mailto:${CHRIS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
