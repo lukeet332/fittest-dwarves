@@ -7,6 +7,7 @@ A fan-made, responsive sex-appeal leaderboard for a very specific cast: seven Gr
 ## What it does
 
 - Shows both window boards, then the full 14-dwarf ranking.
+- Shows the right face on the top-seven heat check, on every ranked card, and as a thumbnail in every scorecard row, with the name and sex-appeal rating.
 - Search and filter the ranking by name, expression, or window (The Gregs / The Chrises).
 - Select any subset into a dossier (saved in `localStorage`).
 - Open a pre-filled email to Chris the dwarf whisperer at `hello@kerbside.energy` with the ranking inside.
@@ -35,7 +36,7 @@ Open <http://localhost:4173/>.
 | `index.html` | The page: hero + heat check, windows, 14-card ranking, scorecard, nemesis, small print, dialog |
 | `styles.css` | Layout, responsive styles, neon theme, self-hosted fonts, nemesis plaque |
 | `app.js` | Search, filters, dossier selection, mailto builder, copy fallback |
-| `assets/` | The Gregs and The Chrises window boards |
+| `assets/` | The Gregs and The Chrises window boards, plus `assets/dwarfs/` with one portrait per ranked entry |
 | `fonts/` | Latin subsets of Anton, DM Sans, and IBM Plex Mono |
 | `favicon.svg` | Site icon |
 | `404.html` | Themed not-found page |
