@@ -2140,3 +2140,126 @@ html.modal-open body {
     animation: none;
   }
 }
+
+/* The other window */
+.fantasy-window {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(900px 520px at 50% 0%, rgba(255, 209, 102, 0.12), transparent 68%),
+    radial-gradient(760px 420px at 100% 100%, rgba(255, 64, 88, 0.06), transparent 70%),
+    linear-gradient(180deg, #120907 0%, #0b0505 100%);
+}
+
+.fantasy-window .section-kicker {
+  color: var(--gold);
+}
+
+.fantasy-window .section-kicker .num {
+  color: var(--gold);
+  opacity: 0.92;
+}
+
+.fantasy-window .section-head {
+  margin-bottom: clamp(28px, 3.8vw, 48px);
+}
+
+.fantasy-window .section-head h2 span {
+  color: var(--gold);
+}
+
+.fantasy-window .section-intro .micro {
+  color: rgba(255, 235, 204, 0.62);
+}
+
+.fantasy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(18px, 2.6vw, 34px);
+}
+
+.fantasy-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.fantasy-figure__frame {
+  display: block;
+  padding: 7px;
+  border-radius: 20px;
+  background: linear-gradient(140deg, rgba(255, 209, 102, 0.72), rgba(255, 236, 205, 0.14) 36%, rgba(255, 64, 88, 0.34) 100%);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: zoom-in;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.fantasy-figure__frame:hover,
+.fantasy-figure__frame:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 40px 92px rgba(0, 0, 0, 0.6), 0 0 42px rgba(255, 64, 88, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.fantasy-figure__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: #0b0505;
+}
+
+.fantasy-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding: 15px 4px 0;
+}
+
+.fantasy-figure figcaption strong {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.fantasy-figure figcaption span {
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 860px) {
+  .fantasy-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .fantasy-figure__frame {
+    padding: 5px;
+    border-radius: 15px;
+  }
+
+  .fantasy-figure__frame img {
+    border-radius: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fantasy-figure__frame {
+    transition: none;
+  }
+
+  .fantasy-figure__frame:hover,
+  .fantasy-figure__frame:focus-visible {
+    transform: none;
+  }
+}
